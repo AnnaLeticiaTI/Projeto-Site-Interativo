@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Site Interativo - Tema Escuro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #1a1a1a;
+      color: #ffffff;
+      font-family: 'Fredoka One', cursive;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    input[type="checkbox"] {
+      display: none;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: #2d2d2d;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .header-icon {
+      width: 40px;
+      height: 40px;
+      background-color: #666;
+      border-radius: 50%;
+      margin-right: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .header h1 {
+      font-size: 24px;
+      background: linear-gradient(45deg, #c084fc, #e879f9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-buttons {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .section-btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background-color 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: white;
+    }
+
+    .section-btn.section1 {
+      background: linear-gradient(45deg, #c084fc, #a855f7);
+    }
+
+    .section-btn.section2 {
+      background: linear-gradient(45deg, #b983ff, #9333ea);
+    }
+
+    .section-btn.section3 {
+      background: linear-gradient(45deg, #d946ef, #c026d3);
+    }
+
+    .section-btn:hover {
+      background: #9333ea;
+    }
+
+    .content-section {
+      background-color: #3a3a3a;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-left: 4px solid #c084fc;
+      display: none;
+    }
+
+    #toggle1:checked ~ .container .content-section.section1 {
+      display: block;
+    }
+
+    #toggle2:checked ~ .container .content-section.section2 {
+      display: block;
+    }
+
+    #toggle3:checked ~ .container .content-section.section3 {
+      display: block;
+    }
+
+    .success-message {
+      background: linear-gradient(45deg, #34d399, #10b981);
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px 0;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+    }
+
+    #toggle1:checked ~ #toggle2:checked ~ #toggle3:checked ~ .container .success-message {
+      display: flex;
+    }
+
+    .form-section {
+      margin-top: 30px;
+      display: none;
+    }
+
+    #toggle1:checked ~ #toggle2:checked ~ #toggle3:checked ~ .container .form-section {
+      display: block;
+    }
+
+    .form-section h2 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 15px;
+      background-color: #4a4a4a;
+      border: 2px solid #5a5a5a;
+      border-radius: 8px;
+      color: #ffffff;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #c084fc;
+    }
+
+    .form-input::placeholder {
+      color: #ccc;
+    }
+
+    .message-input {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(45deg, #c084fc, #e879f9);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: #a855f7;
+    }
+
+    .icon {
+      font-size: 18px;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 0 10px;
+        padding: 20px;
+      }
+
+      .section-buttons {
+        flex-direction: column;
+      }
+
+      .section-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    .form-input::placeholder {
+  font-family: 'Fredoka One', cursive;
+  color: #ccc;
+}
+
+  </style>
+</head>
+<body>
+  <input type="checkbox" id="toggle1">
+  <input type="checkbox" id="toggle2">
+  <input type="checkbox" id="toggle3">
+
+  <div class="container">
+    <div class="header">
+      <h1>🖥 Site Interativo - Tema Escuro</h1>
+    </div>
+
+    <div class="section-buttons">
+      <label for="toggle1" class="section-btn section1">🔍Seção 1</label>
+      <label for="toggle2" class="section-btn section2"> 🎁 Seção 2</label>
+      <label for="toggle3" class="section-btn section3">🎯 Seção 3</label>
+    </div>
+
+    <div class="content-section section1">
+      <strong>Seção 1:</strong> Bem-vindo(a)! Você descobriu a primeira parte da Seção.
+    </div>
+
+    <div class="content-section section2">
+      <strong>Seção 2:</strong> Ótimo! Continue clicando para desbloquear tudo.
+    </div>
+
+    <div class="content-section section3">
+      <strong>Seção 3:</strong> Quase lá! Prepare-se para a revelação final.
+    </div>
+
+    <div class="success-message">
+      <span class="icon">🎉</span>
+      Parabéns! Você desbloqueou todo o conteúdo!
+    </div>
+
+    <div class="form-section">
+      <h2>📝Formulário de Contato</h2>
+      <form>
+        <div class="form-group">
+          <input type="text" class="form-input" placeholder="Seu nome" required>
+        </div>
+        <div class="form-group">
+          <input type="email" class="form-input" placeholder="Seu e-mail" required>
+        </div>
+        <div class="form-group">
+          <textarea class="form-input message-input" placeholder="Sua mensagem" required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Enviar</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
